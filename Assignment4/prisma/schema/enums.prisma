@@ -1,0 +1,13 @@
+
+enum Userrole{
+    Ternant
+    Landlord
+    Admin
+
+}
+
+enum RequestStatus{
+    Pending
+    Approved
+    Rejected
+}

@@ -1,0 +1,16 @@
+model RentalRequest {
+    id         String        @id @default(uuid())
+    status     RequestStatus @default(Pending)
+    movedate   DateTime
+    terrantId  String
+    user       Users         @relation(fields: [terrantId], references: [id])
+    propertyId String
+    property   Property      @relation(fields: [propertyId], references: [id])
+    payment    Payment?
+    reviews    Review?
+    createdAt  DateTime      @default(now())
+    updatedAt  DateTime      @updatedAt
+    @@map("rentalrequests")
+}
+
+

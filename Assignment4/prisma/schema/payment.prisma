@@ -1,0 +1,13 @@
+model Payment{
+    id        String   @id @default(uuid())
+    transactionId String   @unique
+    amount    Float
+    provider  String   @db.VarChar(255)
+    status    String   @db.VarChar(255)
+    rentalRequestId String @unique
+    rentalRequest RentalRequest @relation(fields: [rentalRequestId], references: [id])
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    @@map("payments")
+
+}
